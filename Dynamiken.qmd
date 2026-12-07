@@ -6,90 +6,149 @@
 #| message: false
 #| warning: false
 
-# library(jsonlite)
+# Falls nicht installiert:
+# install.packages("WDI")
+# install.packages("tidyverse")
 
-# Fetch the data
-df <- read.csv("https://ourworldindata.org/grapher/gdp-worldbank.csv?v=1&csvType=full&useColumnShortNames=true")
+library(WDI)
+library(tidyverse)
 
-# Fetch the metadata
-# metadata <- fromJSON("https://ourworldindata.org/grapher/gdp-worldbank.metadata.json?v=1&csvType=full&useColumnShortNames=true")
+# 1. Daten direkt über die Weltbank-API abrufen
+# Indikator: NY.GDP.MKTP.CD = GDP (current US$)
+df <- WDI(indicator = "NY.GDP.MKTP.CD", country = "all", start = 1990, end = 2023)
 
-# head(df)
+# Spalten zur einfacheren Nutzung umbenennen
+df <- df %>%
+  rename(Year = year,
+         Entity = country,
+         GDP_nominal = NY.GDP.MKTP.CD)
 
-
+# 2. Staatengruppen definieren (mit den offiziellen Weltbank-Ländernamen)
 g7_countries <- c("Canada", "France", "Germany", "Italy", "Japan", "United Kingdom", "United States")
 
 brics_countries <- c(
   "Brazil",
-  "Russia",
+  "Russian Federation",    # WB-Bezeichnung für Russland
   "India",
   "China",
   "South Africa",
-  "Egypt",
+  "Egypt, Arab Rep.",      # WB-Bezeichnung für Ägypten
   "Ethiopia",
-  "Iran",
+  "Iran, Islamic Rep.",    # WB-Bezeichnung für Iran
   "United Arab Emirates",
   "Indonesia"
 )
 
+# 3. Summen berechnen
+G7_sum <- df %>%
+  filter(Entity %in% g7_countries) %>%
+  group_by(Year) %>%
+  summarise(GDP_nominal = sum(GDP_nominal, na.rm = TRUE)) %>%
+  mutate(Entity = "G7")
+
+BRICS_sum <- df %>%
+  filter(Entity %in% brics_countries) %>%
+  group_by(Year) %>%
+  summarise(GDP_nominal = sum(GDP_nominal, na.rm = TRUE)) %>%
+  mutate(Entity = "BRICS")
+
+# Welt-BIP extrahieren (Die Weltbank fasst die Welt unter "World" zusammen)
+World_data <- df %>%
+  filter(Entity == "World") %>%
+  select(Year, GDP_nominal) %>%
+  rename(World_GDP = GDP_nominal)
+
+# 4. Anteile berechnen und Datensätze zusammenführen
+df_plot <- bind_rows(G7_sum, BRICS_sum) %>%
+  left_join(World_data, by = "Year") %>%
+  mutate(Share = GDP_nominal / World_GDP)
+
+# 5. Plotten
+df_plot %>%
+  ggplot(aes(Year, Share, color = Entity)) +
+  geom_line(linewidth = 1) + # linewidth statt size (aktueller ggplot2-Standard)
+  scale_y_continuous(labels = scales::percent) +
+  theme_light() +
+  theme(legend.position = "bottom") +
+  labs(title = "Anteil der Staatengruppen am Welt-BIP",
+       subtitle = "Nominal in aktuellen US-Dollar (aktuelle Wechselkurse)",
+       color = "Staatengruppe\nZusammensetzung 2025",
+       x = "Jahr",
+       y = "Anteil am nominalen Welt-BIP",
+       caption = "Abbildung: Jan Voßwinkel, Daten: Weltbank (Indikator: NY.GDP.MKTP.CD)")
+```
+
+
+```{r}
+#| message: false
+#| warning: false
+
+library(WDI)
 library(tidyverse)
 
-G7_sum <- df %>% group_by(Year) %>%
+# 1. Daten über Weltbank-API abrufen
+# Indikator: NY.GDP.MKTP.PP.KD = GDP, PPP (constant international $)
+df <- WDI(indicator = "NY.GDP.MKTP.PP.KD", country = "all", start = 1990, end = 2023)
+
+# Spalten zur einfacheren Nutzung umbenennen
+df <- df %>%
+  rename(Year = year,
+         Entity = country,
+         GDP_PPP = NY.GDP.MKTP.PP.KD)
+
+# 2. Staatengruppen definieren (offizielle Weltbank-Bezeichnungen)
+g7_countries <- c("Canada", "France", "Germany", "Italy", "Japan", "United Kingdom", "United States")
+
+brics_countries <- c(
+  "Brazil",
+  "Russian Federation",
+  "India",
+  "China",
+  "South Africa",
+  "Egypt, Arab Rep.",
+  "Ethiopia",
+  "Iran, Islamic Rep.",
+  "United Arab Emirates",
+  "Indonesia"
+)
+
+# 3. Aggregation für G7 und BRICS
+G7_sum <- df %>%
   filter(Entity %in% g7_countries) %>%
-  summarise(ny_gdp_mktp_pp_kd = sum(ny_gdp_mktp_pp_kd)) %>%
-  mutate(Entity= "G7")
+  group_by(Year) %>%
+  summarise(GDP_PPP = sum(GDP_PPP, na.rm = TRUE)) %>%
+  mutate(Entity = "G7")
 
-# head(G7_sum)
-
-BRICS_sum <- df %>% group_by(Year) %>%
+BRICS_sum <- df %>%
   filter(Entity %in% brics_countries) %>%
-  summarise(ny_gdp_mktp_pp_kd = sum(ny_gdp_mktp_pp_kd)) %>%
-  mutate(Entity= "BRICS")
+  group_by(Year) %>%
+  summarise(GDP_PPP = sum(GDP_PPP, na.rm = TRUE)) %>%
+  mutate(Entity = "BRICS")
 
-# head(BRICS_sum)
+# Welt-BIP (KKP) extrahieren
+World_data <- df %>%
+  filter(Entity == "World") %>%
+  select(Year, GDP_PPP) %>%
+  rename(World_GDP = GDP_PPP)
 
-df <- df %>% select(-Code) %>% rbind(G7_sum, BRICS_sum) %>%
-             group_by(Year) %>%
-             mutate(Share = ny_gdp_mktp_pp_kd/ny_gdp_mktp_pp_kd[Entity== "World"])
+# 4. Anteile am Welt-BIP berechnen
+df_plot <- bind_rows(G7_sum, BRICS_sum) %>%
+  left_join(World_data, by = "Year") %>%
+  mutate(Share = GDP_PPP / World_GDP)
 
-
-# head(df)
-
-df %>% filter(Entity %in% c("G7", "BRICS")) %>%
-        ggplot(aes(Year, Share, color=Entity))+
-        geom_line()+
-         scale_y_continuous(labels = scales::percent) +
-        theme_light()+
-        theme(legend.position="bottom")+
-
-        labs(title="Anteil der Staatengruppen am Welt-BIP",
-             color= "Staatengruppe\nZusammensetzung 2025",
-             x="Jahr",
-             y="Anteil",
-             caption= "Abbildung: Jan Voßwinkel,  Daten: Weltbank,  zur Verfügung gestellt von ourworldindata.org")
-
-df %>% filter(Entity %in% c("European Union (27)", "United States", "China", "Russia" #, "Germany"
-              )) %>%
-        ggplot(aes(Year, Share, color=Entity))+
-        geom_line()+
-         scale_y_continuous(labels = scales::percent) +
-        theme_light()+
-        labs(title="Anteil am Welt-BIP",
-             color= "Staat",
-             x="Jahr",
-             y="Anteil",
-             caption= "Abbildung: Jan Voßwinkel,  Daten: Weltbank,  zur Verfügung gestellt von ourworldindata.org")
-
-df %>% filter(Entity %in% c("Germany", "Russia")) %>%
-        ggplot(aes(Year, Share, color=Entity))+
-        geom_line()+
-         scale_y_continuous(labels = scales::percent) +
-        theme_light()+
-        labs(title="Anteil am Welt-BIP",
-             color= "Staat",
-             x="Jahr",
-             y="Anteil",
-             caption= "Abbildung: Jan Voßwinkel,  Daten: Weltbank,  zur Verfügung gestellt von ourworldindata.org")
+# 5. Plotten
+df_plot %>%
+  ggplot(aes(Year, Share, color = Entity)) +
+  geom_line(linewidth = 1) +
+  scale_y_continuous(labels = scales::percent) +
+  theme_light() +
+  theme(legend.position = "bottom") +
+  labs(title = "Anteil der Staatengruppen am Welt-BIP",
+       subtitle = "Kaufkraftbereinigt (reales BIP in konstanten Preisen)",
+       color = "Staatengruppe\nZusammensetzung 2025",
+       x = "Jahr",
+       y = "Anteil am KKP-Welt-BIP",
+       caption = "Abbildung: Jan Voßwinkel, Daten: Weltbank (Indikator: NY.GDP.MKTP.PP.KD via WDI)")
 
 ```
 

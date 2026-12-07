@@ -52,8 +52,8 @@ df <- read.csv("https://ourworldindata.org/grapher/patent-applications-per-milli
 # Fetch the metadata
 #metadata <- fromJSON("https://ourworldindata.org/grapher/patent-applications-per-million.metadata.json?v=1&csvType=full&useColumnShortNames=true")
 
-df <- df %>% filter(!grepl('World',     Entity),
-                    !grepl('countries', Entity))
+df <- df %>% filter(!grepl('World',     entity),
+                    !grepl('countries', entity))
 
 # Fetch the data
 df_patabs <- read.csv("https://ourworldindata.org/grapher/annual-patent-applications.csv?v=1&csvType=full&useColumnShortNames=true")
@@ -86,9 +86,9 @@ df <- left_join(df, df_gdp)
 # labels vergeben
 
 df <- df %>%
-      group_by(Year) %>%
-      mutate(label_abs = if_else(min_rank(desc(ip_pat_resd))        <= 10, Entity, NA),
-             label_rel = if_else(min_rank(desc(patents_per_million)) <= 10, Entity, NA))
+      group_by(year) %>%
+      mutate(label_abs = if_else(min_rank(desc(ip_pat_resd))        <= 10, entity, NA),
+             label_rel = if_else(min_rank(desc(patents_per_million_people)) <= 10, entity, NA))
 
 ```
 
@@ -101,7 +101,7 @@ library(ggrepel)
 
 options(scipen = 999)
 
-df %>% filter(Year== max(df$Year)) %>%
+df %>% filter(year== max(df$year)) %>%
   ggplot(aes(ny_gdp_mktp_pp_kd/1000000000, ip_pat_resd, label=label_abs)) +
     geom_point()+
     geom_text_repel()+
@@ -123,11 +123,12 @@ df %>% filter(Year== max(df$Year)) %>%
 #| message: false
 
 library(tidyverse)
+library(ggrepel)
 
 options(scipen = 999)
 
-df %>% filter(Year== max(df$Year)) %>%
-  ggplot(aes(ny_gdp_pcap_pp_kd, patents_per_million,
+df %>% filter(year== max(df$year)) %>%
+  ggplot(aes(ny_gdp_pcap_pp_kd, patents_per_million_people,
              label= label_rel)) +
     geom_point()+
     geom_text_repel()+
@@ -191,11 +192,12 @@ p1 <- ggplotly(p)%>%
 ```
 
 
-## Weltwirtschaftliche` Integration
+## Weltwirtschaftliche Integration
 
 ```{r}
 #| message: false
 #| warning: false
+#| output: false
 
 library(tidyverse)
 
@@ -210,10 +212,10 @@ df <- read.csv("https://ourworldindata.org/grapher/trade-as-share-of-gdp.csv?v=1
 
 # Filtern, um Ländergruppen herauszuwerfen (Achtung, dann auch World und EU 27 weg)
 
-df <- df %>% filter(!grepl('27',        Entity),
-                    !grepl('WB',        Entity),
-                    !grepl('World',     Entity),
-                    !grepl('countries', Entity))
+df <- df %>% filter(!grepl('27',        ),
+                    !grepl('WB',        entity),
+                    !grepl('World',     entity),
+                    !grepl('countries', entity))
 
 # Zeitreihen vorbereiten
 4
@@ -235,12 +237,12 @@ library(quantreg)
         
         options(scipen=999)
 
-df %>% filter(Entity %in% Countries_of_interest) %>%
-        ggplot(aes(Year, ne_trd_gnfs_zs#, color= Entity
+df %>% filter(entity %in% Countries_of_interest) %>%
+        ggplot(aes(year, ne_trd_gnfs_zs#, color= entity
         ))+
- #             geom_line(data=df, aes(group=Entity),  color='gray', alpha=.5)+
-              geom_line(aes(color=Entity))+
-              #geom_quantile(data=df, aes(Year, ne_trd_gnfs_zs))+
+ #             geom_line(data=df, aes(group=entity),  color='gray', alpha=.5)+
+              geom_line(aes(color=entity))+
+              #geom_quantile(data=df, aes(year, ne_trd_gnfs_zs))+
              # scale_y_log10()+
               #coord_cartesian(ylim=c(5, 200))+ # nur interessant, wenn Gesamtheit der Beobachtungen abgebildet werden soll
               theme_light()+
@@ -251,12 +253,12 @@ df %>% filter(Entity %in% Countries_of_interest) %>%
                  caption= 'Abbildung Jan S. Voßwinkel,  Daten: Ourworldindata.org,  Tabelle trade-as-share-of-gdp')
 
 
-df %>% filter(Entity %in% Countries_of_interest) %>%
-        ggplot(aes(Year, ne_trd_gnfs_zs#, color= Entity
+df %>% filter(entity %in% Countries_of_interest) %>%
+        ggplot(aes(year, ne_trd_gnfs_zs#, color= entity
         ))+
-              geom_line(data=df, aes(group=Entity),  color='gray', alpha=.5)+
-              geom_line(aes(color=Entity))+
-              geom_quantile(data=df, aes(Year, ne_trd_gnfs_zs))+
+              geom_line(data=df, aes(group=entity),  color='gray', alpha=.5)+
+              geom_line(aes(color=entity))+
+              geom_quantile(data=df, aes(year, ne_trd_gnfs_zs))+
              # scale_y_log10()+
               coord_cartesian(ylim=c(5, 200))+ # nur interessant, wenn Gesamtheit der Beobachtungen abgebildet werden soll
               theme_light()+

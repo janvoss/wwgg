@@ -170,7 +170,7 @@ generate_svg(qr, filename = "tooze.svg")
 
 ![](tooze.svg){width="50%"}  
 
-## Typen der interantionalen Ordnung
+## Typen der internationalen Ordnung
 
 ```{python}
 #| output: false

@@ -267,14 +267,9 @@ div.csl-indent {
   <ul>
   <li><a href="#machtverschiebung" id="toc-machtverschiebung" class="nav-link active" data-scroll-target="#machtverschiebung"><span class="header-section-number">8.1</span> Machtverschiebung</a></li>
   <li><a href="#die-suche-nach-einem-neuen-system" id="toc-die-suche-nach-einem-neuen-system" class="nav-link" data-scroll-target="#die-suche-nach-einem-neuen-system"><span class="header-section-number">8.2</span> Die Suche nach einem neuen System?</a></li>
-  <li><a href="#tendenzen-in-der-globalen-politik-nach-patrick_rules_2023" id="toc-tendenzen-in-der-globalen-politik-nach-patrick_rules_2023" class="nav-link" data-scroll-target="#tendenzen-in-der-globalen-politik-nach-patrick_rules_2023"><span class="header-section-number">8.3</span> Tendenzen in der globalen Politik nach <span class="citation" data-cites="patrick_rules_2023">Patrick (2023)</span></a></li>
-  <li><a href="#die-nationale-sicherheitsstrategie-der-usa-2025" id="toc-die-nationale-sicherheitsstrategie-der-usa-2025" class="nav-link" data-scroll-target="#die-nationale-sicherheitsstrategie-der-usa-2025"><span class="header-section-number">8.4</span> Die Nationale Sicherheitsstrategie der USA 2025</a>
-  <ul class="collapse">
-  <li><a href="#ziele-in-den-usa" id="toc-ziele-in-den-usa" class="nav-link" data-scroll-target="#ziele-in-den-usa"><span class="header-section-number">8.4.1</span> Ziele in den USA</a></li>
-  <li><a href="#ziele-in-der-welt" id="toc-ziele-in-der-welt" class="nav-link" data-scroll-target="#ziele-in-der-welt"><span class="header-section-number">8.4.2</span> Ziele in der Welt</a></li>
-  <li><a href="#kernpunkte-der-stratiegie" id="toc-kernpunkte-der-stratiegie" class="nav-link" data-scroll-target="#kernpunkte-der-stratiegie"><span class="header-section-number">8.4.3</span> Kernpunkte der Stratiegie</a></li>
-  <li><a href="#prioritäten" id="toc-prioritäten" class="nav-link" data-scroll-target="#prioritäten"><span class="header-section-number">8.4.4</span> Prioritäten</a></li>
-  </ul></li>
+  <li><a href="#typen-der-interantionalen-ordnung" id="toc-typen-der-interantionalen-ordnung" class="nav-link" data-scroll-target="#typen-der-interantionalen-ordnung"><span class="header-section-number">8.3</span> Typen der interantionalen Ordnung</a></li>
+  <li><a href="#tendenzen-in-der-globalen-politik-nach-patrick_rules_2023" id="toc-tendenzen-in-der-globalen-politik-nach-patrick_rules_2023" class="nav-link" data-scroll-target="#tendenzen-in-der-globalen-politik-nach-patrick_rules_2023"><span class="header-section-number">8.4</span> Tendenzen in der globalen Politik nach <span class="citation" data-cites="patrick_rules_2023">Patrick (2023)</span></a></li>
+  <li><a href="#die-nationale-sicherheitsstrategie-der-usa-2025" id="toc-die-nationale-sicherheitsstrategie-der-usa-2025" class="nav-link" data-scroll-target="#die-nationale-sicherheitsstrategie-der-usa-2025"><span class="header-section-number">8.5</span> Die Nationale Sicherheitsstrategie der USA 2025</a></li>
   </ul>
 </nav>
     </div>
@@ -468,8 +463,185 @@ div.csl-indent {
 <p>Wir lesen <a href="https://www.intereconomics.eu/contents/year/2025/number/5/article/towards-the-next-world-order-lessons-from-history.html"><span class="citation" data-cites="tooze_towards_2025">Tooze (<span>2025</span>)</span></a></p>
 <p><img src="tooze.svg" class="img-fluid" style="width:50.0%"></p>
 </section>
-<section id="tendenzen-in-der-globalen-politik-nach-patrick_rules_2023" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="tendenzen-in-der-globalen-politik-nach-patrick_rules_2023"><span class="header-section-number">8.3</span> Tendenzen in der globalen Politik nach <span class="citation" data-cites="patrick_rules_2023">Patrick (<a href="#ref-patrick_rules_2023" role="doc-biblioref">2023</a>)</span></h2>
+<section id="typen-der-interantionalen-ordnung" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="typen-der-interantionalen-ordnung"><span class="header-section-number">8.3</span> Typen der interantionalen Ordnung</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> graphviz <span class="im">import</span> Digraph</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># from IPython.display import display</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Graph initialisieren (Top-to-Bottom für klare Hierarchie der Typologie)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>dot <span class="op">=</span> Digraph(</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">"Ikenberry_Ordnungen"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">format</span><span class="op">=</span><span class="st">"svg"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    engine<span class="op">=</span><span class="st">"dot"</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    graph_attr<span class="op">=</span>{</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"rankdir"</span>: <span class="st">"TB"</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"splines"</span>: <span class="st">"ortho"</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"nodesep"</span>: <span class="st">"0.45"</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ranksep"</span>: <span class="st">"0.65"</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fontname"</span>: <span class="st">"Helvetica, Arial, sans-serif"</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"pad"</span>: <span class="st">"0.3"</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    node_attr<span class="op">=</span>{</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">"shape"</span>: <span class="st">"box"</span>,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">"style"</span>: <span class="st">"rounded,filled"</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fontname"</span>: <span class="st">"Helvetica, Arial, sans-serif"</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fontsize"</span>: <span class="st">"11"</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        <span class="st">"margin"</span>: <span class="st">"0.14,0.10"</span>,</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    edge_attr<span class="op">=</span>{</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fontname"</span>: <span class="st">"Helvetica, Arial, sans-serif"</span>,</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fontsize"</span>: <span class="st">"10"</span>,</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"color"</span>: <span class="st">"#4A5568"</span>,</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="co"># --- 1. Wurzelknoten: Grundproblem &amp; Typologie ---</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>dot.node(</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"root"</span>,</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"&lt;&lt;B&gt;Typologie politischer Ordnungen (nach G. John Ikenberry)&lt;/B&gt;&lt;BR/&gt;"</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"&lt;FONT POINT-SIZE='10'&gt;Grundproblem: Stabilität &amp;amp; gegenseitige Erwartungen souveräner Staaten&lt;/FONT&gt;&gt;"</span>,</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    fillcolor<span class="op">=</span><span class="st">"#E2E8F0"</span>,</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"#2D3748"</span>,</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    penwidth<span class="op">=</span><span class="st">"2"</span>,</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="co"># --- 2. Drei Haupttypen (Cluster) ---</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>types_config <span class="op">=</span> [</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>        <span class="st">"id"</span>: <span class="st">"balance"</span>,</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>        <span class="st">"cluster"</span>: <span class="st">"cluster_balance"</span>,</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>        <span class="st">"title"</span>: <span class="st">"Mächtegleichgewichtsordnung"</span>,</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>        <span class="st">"header_bg"</span>: <span class="st">"#EDF2F7"</span>,</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>        <span class="st">"body_bg"</span>: <span class="st">"#F7FAFC"</span>,</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>        <span class="st">"border"</span>: <span class="st">"#4A5568"</span>,</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>        <span class="st">"prinzip"</span>: <span class="st">"Anarchie (keine übergeordnete Autorität;&lt;BR/&gt;gleichartige Einheiten, Existenzsicherung)"</span>,</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>        <span class="st">"prinzip_align"</span>: <span class="st">"LEFT"</span>,</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>        <span class="st">"begrenzung"</span>: <span class="st">"Gegenseitiges Ausbalancieren durch&lt;BR/&gt;wechselnde Allianzen &amp;amp; interne Aufrüstung"</span>,</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>        <span class="st">"stabilitaet"</span>: <span class="st">"Machtgleichgewicht durch kontinuierliche&lt;BR/&gt;Anpassung &amp;amp; Gegenmacht-Koalitionen"</span>,</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>        <span class="st">"id"</span>: <span class="st">"hegemony"</span>,</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>        <span class="st">"cluster"</span>: <span class="st">"cluster_hegemony"</span>,</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>        <span class="st">"title"</span>: <span class="st">"Hegemoniale Ordnung"</span>,</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>        <span class="st">"header_bg"</span>: <span class="st">"#FEEBC8"</span>,</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>        <span class="st">"body_bg"</span>: <span class="st">"#FFFAF0"</span>,</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>        <span class="st">"border"</span>: <span class="st">"#C05621"</span>,</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>        <span class="st">"prinzip"</span>: <span class="st">"Hierarchie (Über-/Unterordnung;&lt;BR/&gt;Führungsmacht mit materieller Überlegenheit)"</span>,</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>        <span class="st">"prinzip_align"</span>: <span class="st">"LEFT"</span>,</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>        <span class="st">"begrenzung"</span>: <span class="st">"Kaum vorhanden; unkontrollierte Durchsetzung&lt;BR/&gt;durch Anreize, Belohnung, Sanktion/Koerzion"</span>,</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>        <span class="st">"stabilitaet"</span>: <span class="st">"Fortdauernde Machtüberlegenheit des Hegemons;&lt;BR/&gt;instabil bei Machtverfall oder Rivalität"</span>,</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>        <span class="st">"id"</span>: <span class="st">"constitutional"</span>,</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>        <span class="st">"cluster"</span>: <span class="st">"cluster_constitutional"</span>,</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>        <span class="st">"title"</span>: <span class="st">"Konstitutionelle Ordnung"</span>,</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>        <span class="st">"header_bg"</span>: <span class="st">"#C6F6D5"</span>,</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>        <span class="st">"body_bg"</span>: <span class="st">"#F0FFF4"</span>,</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>        <span class="st">"border"</span>: <span class="st">"#2F855A"</span>,</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>        <span class="st">"prinzip"</span>: <span class="st">"Rechtsstaatlichkeit &amp;amp; vereinbarte&lt;BR/&gt;rechtlich-politische Institutionen"</span>,</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>        <span class="st">"prinzip_align"</span>: <span class="st">"CENTER"</span>,</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>        <span class="st">"begrenzung"</span>: <span class="st">"Verbindliche institutionelle Grenzen;&lt;BR/&gt;Begrenzung der Gewinne aus Machtvorteilen"</span>,</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>        <span class="st">"stabilitaet"</span>: <span class="st">"Dauerhaftigkeit &amp;amp; Pfadabhängigkeit&lt;BR/&gt;(hohe Wechselkosten, auch bei Machtverschiebung)"</span>,</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> types_config:</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>    prinzip_align <span class="op">=</span> t.get(<span class="st">"prinzip_align"</span>, <span class="st">"LEFT"</span>)</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> dot.subgraph(name<span class="op">=</span>t[<span class="st">"cluster"</span>]) <span class="im">as</span> c:</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>        c.attr(</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>            style<span class="op">=</span><span class="st">"rounded,filled"</span>,</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span>t[<span class="st">"border"</span>],</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span>t[<span class="st">"body_bg"</span>],</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>            penwidth<span class="op">=</span><span class="st">"1.5"</span>,</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>        c.node(</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>            t[<span class="st">"id"</span>],</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"&lt;&lt;TABLE BORDER='0' CELLBORDER='1' CELLSPACING='0' CELLPADDING='6'&gt;"</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"&lt;TR&gt;&lt;TD BGCOLOR='</span><span class="sc">{</span>t[<span class="st">'header_bg'</span>]<span class="sc">}</span><span class="ss">'&gt;&lt;B&gt;</span><span class="sc">{</span>t[<span class="st">'title'</span>]<span class="sc">}</span><span class="ss">&lt;/B&gt;&lt;/TD&gt;&lt;/TR&gt;"</span></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"&lt;TR&gt;&lt;TD ALIGN='</span><span class="sc">{</span>prinzip_align<span class="sc">}</span><span class="ss">'&gt;&lt;B&gt;Organisationsprinzip:&lt;/B&gt;&lt;BR/&gt;</span><span class="sc">{</span>t[<span class="st">'prinzip'</span>]<span class="sc">}</span><span class="ss">&lt;/TD&gt;&lt;/TR&gt;"</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"&lt;TR&gt;&lt;TD ALIGN='LEFT'&gt;&lt;B&gt;Machtbegrenzung:&lt;/B&gt;&lt;BR/&gt;</span><span class="sc">{</span>t[<span class="st">'begrenzung'</span>]<span class="sc">}</span><span class="ss">&lt;/TD&gt;&lt;/TR&gt;"</span></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"&lt;TR&gt;&lt;TD ALIGN='LEFT'&gt;&lt;B&gt;Stabilitätsquelle:&lt;/B&gt;&lt;BR/&gt;</span><span class="sc">{</span>t[<span class="st">'stabilitaet'</span>]<span class="sc">}</span><span class="ss">&lt;/TD&gt;&lt;/TR&gt;"</span></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"&lt;/TABLE&gt;&gt;"</span>,</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>            shape<span class="op">=</span><span class="st">"none"</span>,</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>            margin<span class="op">=</span><span class="st">"0"</span>,</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>    dot.edge(<span class="st">"root"</span>, t[<span class="st">"id"</span>])</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a><span class="co"># --- 3. Vertiefung: Institutioneller Handel (Konstitutionelle Ordnung) ---</span></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> dot.subgraph(name<span class="op">=</span><span class="st">"cluster_bargain"</span>) <span class="im">as</span> b:</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>    b.attr(</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="st">"Institutioneller Handel (insb. nach großen Kriegen)"</span>,</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>        style<span class="op">=</span><span class="st">"dashed,rounded"</span>,</span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#2F855A"</span>,</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>        fontcolor<span class="op">=</span><span class="st">"#22543D"</span>,</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>        fontname<span class="op">=</span><span class="st">"Helvetica, Arial, sans-serif"</span>,</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>        fontsize<span class="op">=</span><span class="st">"11"</span>,</span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>    b.node(</span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>        <span class="st">"leader_role"</span>,</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>        <span class="st">"&lt;&lt;B&gt;Führungsmacht&lt;/B&gt;&lt;BR/&gt;"</span></span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>        <span class="st">"&lt;FONT POINT-SIZE='10'&gt;Strategische Zurückhaltung &amp;amp; Regelbindung;&lt;BR/&gt;"</span></span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Absicherung von Vorteilen bei sinkender Macht;&lt;BR/&gt;"</span></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Glaubwürdigkeit durch Transparenz &amp;amp; Hürden&lt;/FONT&gt;&gt;"</span>,</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>        fillcolor<span class="op">=</span><span class="st">"#E6FFFA"</span>,</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#2C7A7B"</span>,</span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>    b.node(</span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>        <span class="st">"secondary_role"</span>,</span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>        <span class="st">"&lt;&lt;B&gt;Sekundäre / kleinere Staaten&lt;/B&gt;&lt;BR/&gt;"</span></span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a>        <span class="st">"&lt;FONT POINT-SIZE='10'&gt;Freiwillige Anerkennung &amp;amp; Teilnahme;&lt;BR/&gt;"</span></span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Begrenzte, vorübergehende Verluste;&lt;BR/&gt;"</span></span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Mitsprache &amp;amp; Schutz vor Dominanz&lt;/FONT&gt;&gt;"</span>,</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>        fillcolor<span class="op">=</span><span class="st">"#EBF8FF"</span>,</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#2B6CB0"</span>,</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>    b.edge(</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>        <span class="st">"leader_role"</span>,</span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a>        <span class="st">"secondary_role"</span>,</span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="st">" Selbstbindung &amp;amp; Mitsprache "</span>,</span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>        <span class="bu">dir</span><span class="op">=</span><span class="st">"both"</span>,</span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#2F855A"</span>,</span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"constitutional"</span>, <span class="st">"leader_role"</span>, style<span class="op">=</span><span class="st">"dotted"</span>, color<span class="op">=</span><span class="st">"#2F855A"</span>)</span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a><span class="co"># --- 4. Historische Realität &amp; Entwicklung ---</span></span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a>dot.node(</span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a>    <span class="st">"history"</span>,</span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a>    <span class="st">"&lt;&lt;B&gt;Historische Realität &amp;amp; Entwicklung&lt;/B&gt;&lt;BR/&gt;"</span></span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a>    <span class="st">"&lt;FONT POINT-SIZE='10'&gt;In der Praxis oft &lt;B&gt;Mischformen&lt;/B&gt;  (selten absolute Reinform).&lt;BR/&gt;"</span></span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Nachkriegsordnungen (Wien 1815, Versailles 1919, insb. 1945) zeigen&lt;BR/&gt;"</span></span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>    <span class="st">"zunehmende Verrechtlichung &amp;amp; institutionelle Einbindung statt bloßer Machtkonfrontation.&lt;/FONT&gt;&gt;"</span>,</span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a>    fillcolor<span class="op">=</span><span class="st">"#EDF2F7"</span>,</span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"#4A5568"</span>,</span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a>    penwidth<span class="op">=</span><span class="st">"1.5"</span>,</span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"balance"</span>, <span class="st">"history"</span>, style<span class="op">=</span><span class="st">"dotted"</span>)</span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"hegemony"</span>, <span class="st">"history"</span>, style<span class="op">=</span><span class="st">"dotted"</span>)</span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"secondary_role"</span>, <span class="st">"history"</span>, style<span class="op">=</span><span class="st">"dotted"</span>)</span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a><span class="co"># Als SVG speichern und im Notebook anzeigen</span></span>
+<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> <span class="st">"ikenberry_politische_ordnungen"</span></span>
+<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a>dot.render(output_path, cleanup<span class="op">=</span><span class="va">True</span>)  <span class="co"># erzeugt 'ikenberry_politische_ordnungen.svg'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># display(dot)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ikenberry_politische_ordnungen.svg" class="img-fluid figure-img"></p>
+<figcaption>Typen der internationalen Ordnung</figcaption>
+</figure>
+</div>
+</section>
+<section id="tendenzen-in-der-globalen-politik-nach-patrick_rules_2023" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="tendenzen-in-der-globalen-politik-nach-patrick_rules_2023"><span class="header-section-number">8.4</span> Tendenzen in der globalen Politik nach <span class="citation" data-cites="patrick_rules_2023">Patrick (<a href="#ref-patrick_rules_2023" role="doc-biblioref">2023</a>)</span></h2>
 <ul>
 <li><p><strong>Rückzug von der Globalisierung</strong></p></li>
 <li><p><strong>Nord-Süd-Spaltung</strong></p></li>
@@ -477,60 +649,180 @@ div.csl-indent {
 <li><p><strong>Wiederaufleben des Nationalismus</strong></p></li>
 </ul>
 </section>
-<section id="die-nationale-sicherheitsstrategie-der-usa-2025" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="die-nationale-sicherheitsstrategie-der-usa-2025"><span class="header-section-number">8.4</span> Die Nationale Sicherheitsstrategie der USA 2025</h2>
+<section id="die-nationale-sicherheitsstrategie-der-usa-2025" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="die-nationale-sicherheitsstrategie-der-usa-2025"><span class="header-section-number">8.5</span> Die Nationale Sicherheitsstrategie der USA 2025</h2>
 <p><a href="https://www.whitehouse.gov/wp-content/uploads/2025/12/2025-National-Security-Strategy.pdf">Die Nationale Sicherheitsstrategie der USA</a></p>
-<section id="ziele-in-den-usa" class="level3" data-number="8.4.1">
-<h3 data-number="8.4.1" class="anchored" data-anchor-id="ziele-in-den-usa"><span class="header-section-number">8.4.1</span> Ziele in den USA</h3>
-<ul>
-<li><p>Souveränität</p></li>
-<li><p>Krisensichere Infrastruktur</p></li>
-<li><p>Sicherheit der Grenzen</p></li>
-<li><p>Kontrolle der Migration</p></li>
-<li><p>Militärische Stärke</p></li>
-<li><p>Ökonomische/industrielle Stärke</p></li>
-<li><p>Innovationsstärke</p></li>
-<li><p>Energieunabhängigkeit</p></li>
-<li><p>Soft-Power</p></li>
-<li><p>“Kulutrelle Gesundheit”</p></li>
-</ul>
-</section>
-<section id="ziele-in-der-welt" class="level3" data-number="8.4.2">
-<h3 data-number="8.4.2" class="anchored" data-anchor-id="ziele-in-der-welt"><span class="header-section-number">8.4.2</span> Ziele in der Welt</h3>
-<ul>
-<li><p>Stabilität in der westlichen Hemissphäre (“Trump Corollary to the Monroe Doctrine”)</p></li>
-<li><p>Freier Zugang zum Indo-Pazifik</p></li>
-<li><p>Europa bei der Sicherung Europas helfen</p></li>
-<li><p>Einflusssicherung im Nahen Osten (ohne “ewige Kriege”)</p></li>
-<li><p>US-Technoligie und US-Standards sollen weltweit Bedeutung haben</p></li>
-</ul>
-</section>
-<section id="kernpunkte-der-stratiegie" class="level3" data-number="8.4.3">
-<h3 data-number="8.4.3" class="anchored" data-anchor-id="kernpunkte-der-stratiegie"><span class="header-section-number">8.4.3</span> Kernpunkte der Stratiegie</h3>
-<ul>
-<li><p>Enge Definition des nationalen Interesses</p></li>
-<li><p>Frieden durch Stärke</p></li>
-<li><p>Bevorzugung der Nichteinmischung</p></li>
-<li><p>Flexibler Realismus<br>
-“We seek good relations and peaceful commercial relations with the nations of the world without imposing on them democratic or other social change that differs widely from their traditions and histories.”</p></li>
-<li><p>Primat der Nationen</p></li>
-<li><p>Souveränität und Respekt</p></li>
-<li><p>Gleichgewicht der Kräfte</p>
-<p>“The United States cannot allow any nation to become so dominant that it could threaten our interests.”</p></li>
-<li><p>Pro Worker statt pro Growth</p></li>
-<li><p>Faire Behandlung der USA</p></li>
-<li><p>Kompetenz und Leistungsprinzip</p></li>
-</ul>
-</section>
-<section id="prioritäten" class="level3" data-number="8.4.4">
-<h3 data-number="8.4.4" class="anchored" data-anchor-id="prioritäten"><span class="header-section-number">8.4.4</span> Prioritäten</h3>
-<ul>
-<li><p>Ende der Massenmigration</p></li>
-<li><p>Schutz der Kernfreiheiten</p></li>
-<li><p>Latenteilung und Lastenumverteilung</p></li>
-<li><p>Neuausrichtung durch Frieden</p></li>
-<li><p>Ökonomische Sicherheit</p></li>
-</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> graphviz <span class="im">import</span> Digraph</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># from IPython.display import display</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Graph initialisieren (Top-to-Bottom für klare Hierarchie der Strategie)</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>dot <span class="op">=</span> Digraph(</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">"US_NSS_2025"</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">format</span><span class="op">=</span><span class="st">"svg"</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    engine<span class="op">=</span><span class="st">"dot"</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    graph_attr<span class="op">=</span>{</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"rankdir"</span>: <span class="st">"TB"</span>,</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"splines"</span>: <span class="st">"ortho"</span>,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"nodesep"</span>: <span class="st">"0.45"</span>,</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ranksep"</span>: <span class="st">"0.65"</span>,</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fontname"</span>: <span class="st">"Helvetica, Arial, sans-serif"</span>,</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"pad"</span>: <span class="st">"0.3"</span>,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    node_attr<span class="op">=</span>{</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">"shape"</span>: <span class="st">"box"</span>,</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">"style"</span>: <span class="st">"rounded,filled"</span>,</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fontname"</span>: <span class="st">"Helvetica, Arial, sans-serif"</span>,</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fontsize"</span>: <span class="st">"11"</span>,</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>        <span class="st">"margin"</span>: <span class="st">"0.14,0.10"</span>,</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    edge_attr<span class="op">=</span>{</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fontname"</span>: <span class="st">"Helvetica, Arial, sans-serif"</span>,</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>        <span class="st">"fontsize"</span>: <span class="st">"10"</span>,</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"color"</span>: <span class="st">"#4A5568"</span>,</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="co"># --- 1. Wurzelknoten: Grundkurs &amp; Abgrenzung ---</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>dot.node(</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"root"</span>,</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"&lt;&lt;B&gt;Nationale Sicherheitsstrategie der USA (November 2025)&lt;/B&gt;&lt;BR/&gt;"</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"&lt;FONT POINT-SIZE='10'&gt;America-First-Kurswechsel: Abkehr von Überdehnung nach dem Kalten Krieg,&lt;BR/&gt;"</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Kritik an Freihandel/Globalisierung, Souveränitätsverlust &amp;amp; Lastenabwälzung&lt;/FONT&gt;&gt;"</span>,</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>    fillcolor<span class="op">=</span><span class="st">"#E2E8F0"</span>,</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"#2D3748"</span>,</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>    penwidth<span class="op">=</span><span class="st">"2"</span>,</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a><span class="co"># --- 2. Drei Kernsäulen (Cluster) ---</span></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>pillars_config <span class="op">=</span> [</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>        <span class="st">"id"</span>: <span class="st">"goals"</span>,</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>        <span class="st">"cluster"</span>: <span class="st">"cluster_goals"</span>,</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>        <span class="st">"title"</span>: <span class="st">"Übergeordnete Ziele &amp;amp; Sicherheit"</span>,</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>        <span class="st">"header_bg"</span>: <span class="st">"#FED7D7"</span>,</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>        <span class="st">"body_bg"</span>: <span class="st">"#FFF5F5"</span>,</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>        <span class="st">"border"</span>: <span class="st">"#C53030"</span>,</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ziel"</span>: <span class="st">"Überleben, Sicherheit, Souveränität &amp;amp; Wohlstand&lt;BR/&gt;der USA als unabhängige Republik"</span>,</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>        <span class="st">"grenzen"</span>: <span class="st">"Grenzkontrolle, Ende unkontrollierter Massenmigration,&lt;BR/&gt;Schutz vor Kriminalität, Drogen, Menschenhandel &amp;amp; Einfluss"</span>,</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>        <span class="st">"macht"</span>: <span class="st">"Technologische &amp;amp; militärische Überlegenheit&lt;BR/&gt;(nukleare Abschreckung, Raketenabwehr, Reindustrialisierung,&lt;BR/&gt;fossile/nukleare Energiedominanz statt Dekarbonisierung)"</span>,</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>        <span class="st">"id"</span>: <span class="st">"principles"</span>,</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>        <span class="st">"cluster"</span>: <span class="st">"cluster_principles"</span>,</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>        <span class="st">"title"</span>: <span class="st">"Zentrale Handlungsprinzipien"</span>,</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>        <span class="st">"header_bg"</span>: <span class="st">"#EBF8FF"</span>,</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>        <span class="st">"body_bg"</span>: <span class="st">"#F7FAFC"</span>,</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>        <span class="st">"border"</span>: <span class="st">"#2B6CB0"</span>,</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ziel"</span>: <span class="st">"Frieden durch Stärke: militärische &amp;amp; ökonomische&lt;BR/&gt;Übermacht als Abschreckung &amp;amp; Verhandlungsbasis"</span>,</span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>        <span class="st">"grenzen"</span>: <span class="st">"Nicht-Interventionismus &amp;amp; flexibler Realismus:&lt;BR/&gt;kein ideologischer Demokratieexport; Nationalstaat zentral"</span>,</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>        <span class="st">"macht"</span>: <span class="st">"Strenge Handelsfairness, Schutz US-Arbeitnehmer,&lt;BR/&gt;Abbau von Ungleichgewichten &amp;amp; Ende von Trittbrettfahren"</span>,</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>        <span class="st">"id"</span>: <span class="st">"regions"</span>,</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>        <span class="st">"cluster"</span>: <span class="st">"cluster_regions"</span>,</span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>        <span class="st">"title"</span>: <span class="st">"Regionale Schwerpunkte"</span>,</span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>        <span class="st">"header_bg"</span>: <span class="st">"#FEFCBF"</span>,</span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>        <span class="st">"body_bg"</span>: <span class="st">"#FFFFF0"</span>,</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>        <span class="st">"border"</span>: <span class="st">"#B7791F"</span>,</span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ziel"</span>: <span class="st">"Westliche Hemisphäre: Monroe-Doktrin &amp;amp; Trump-Korollar&lt;BR/&gt;(strategische Güter, Migration, Militär gegen Kartelle)&lt;BR/&gt;Indo-Pazifik: Wettbewerb mit China, Lieferketten, Taiwan/Südchin. Meer"</span>,</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a>        <span class="st">"grenzen"</span>: <span class="st">"Europa: rasches Ende des Ukraine-Kriegs,&lt;BR/&gt;strategische Stabilität mit Russland, 5-%-BIP-Verteidigungsziel NATO"</span>,</span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>        <span class="st">"macht"</span>: <span class="st">"Naher Osten: weniger Interventionen, Wirtschaft, Tech,&lt;BR/&gt;Abraham-Abkommen, Sicherheit Israels &amp;amp; Seewege&lt;BR/&gt;Afrika: Investitionen &amp;amp; kritische Mineralien statt Hilfs-/Ideologiefokus"</span>,</span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> pillars_config:</span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> dot.subgraph(name<span class="op">=</span>p[<span class="st">"cluster"</span>]) <span class="im">as</span> c:</span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a>        c.attr(</span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a>            style<span class="op">=</span><span class="st">"rounded,filled"</span>,</span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span>p[<span class="st">"border"</span>],</span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span>p[<span class="st">"body_bg"</span>],</span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a>            penwidth<span class="op">=</span><span class="st">"1.5"</span>,</span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a>        c.node(</span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a>            p[<span class="st">"id"</span>],</span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"&lt;&lt;TABLE BORDER='0' CELLBORDER='1' CELLSPACING='0' CELLPADDING='6'&gt;"</span></span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"&lt;TR&gt;&lt;TD BGCOLOR='</span><span class="sc">{</span>p[<span class="st">'header_bg'</span>]<span class="sc">}</span><span class="ss">'&gt;&lt;B&gt;</span><span class="sc">{</span>p[<span class="st">'title'</span>]<span class="sc">}</span><span class="ss">&lt;/B&gt;&lt;/TD&gt;&lt;/TR&gt;"</span></span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"&lt;TR&gt;&lt;TD ALIGN='LEFT'&gt;&lt;B&gt;Kernausrichtung:&lt;/B&gt;&lt;BR/&gt;</span><span class="sc">{</span>p[<span class="st">'ziel'</span>]<span class="sc">}</span><span class="ss">&lt;/TD&gt;&lt;/TR&gt;"</span></span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"&lt;TR&gt;&lt;TD ALIGN='LEFT'&gt;&lt;B&gt;Sicherheit / Rahmen:&lt;/B&gt;&lt;BR/&gt;</span><span class="sc">{</span>p[<span class="st">'grenzen'</span>]<span class="sc">}</span><span class="ss">&lt;/TD&gt;&lt;/TR&gt;"</span></span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"&lt;TR&gt;&lt;TD ALIGN='LEFT'&gt;&lt;B&gt;Ressourcen / Umsetzung:&lt;/B&gt;&lt;BR/&gt;</span><span class="sc">{</span>p[<span class="st">'macht'</span>]<span class="sc">}</span><span class="ss">&lt;/TD&gt;&lt;/TR&gt;"</span></span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"&lt;/TABLE&gt;&gt;"</span>,</span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>            shape<span class="op">=</span><span class="st">"none"</span>,</span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a>            margin<span class="op">=</span><span class="st">"0"</span>,</span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>    dot.edge(<span class="st">"root"</span>, p[<span class="st">"id"</span>])</span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a><span class="co"># --- 3. Vertiefung: Zusammenspiel von Wirtschaft, Abschreckung &amp;amp; Diplomatie ---</span></span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> dot.subgraph(name<span class="op">=</span><span class="st">"cluster_synthesis"</span>) <span class="im">as</span> s:</span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a>    s.attr(</span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="st">"Strategische Synthese: Pragmatische Machtprojektion"</span>,</span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a>        style<span class="op">=</span><span class="st">"dashed,rounded"</span>,</span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#2F855A"</span>,</span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>        fontcolor<span class="op">=</span><span class="st">"#22543D"</span>,</span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a>        fontname<span class="op">=</span><span class="st">"Helvetica, Arial, sans-serif"</span>,</span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a>        fontsize<span class="op">=</span><span class="st">"11"</span>,</span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a>    s.node(</span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>        <span class="st">"econ_defense"</span>,</span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>        <span class="st">"&lt;&lt;B&gt;Wirtschaftliche &amp;amp; militärische Basis&lt;/B&gt;&lt;BR/&gt;"</span></span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>        <span class="st">"&lt;FONT POINT-SIZE='10'&gt;Verteidigungs- &amp;amp; Zivilindustrie als Machtfundament;&lt;BR/&gt;"</span></span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Energiedominanz &amp;amp; kritische Rohstoffe sichern&lt;BR/&gt;"</span></span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Abschreckung und Verhandlungsmacht&lt;/FONT&gt;&gt;"</span>,</span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a>        fillcolor<span class="op">=</span><span class="st">"#E6FFFA"</span>,</span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#2C7A7B"</span>,</span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a>    s.node(</span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a>        <span class="st">"diplomacy_burden"</span>,</span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a>        <span class="st">"&lt;&lt;B&gt;Diplomatie &amp;amp; Lastenteilung&lt;/B&gt;&lt;BR/&gt;"</span></span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a>        <span class="st">"&lt;FONT POINT-SIZE='10'&gt;Zielgerichtete Diplomatie &amp;amp; Interessenkooperation;&lt;BR/&gt;"</span></span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a>        <span class="st">"höhere Eigenverantwortung von Verbündeten;&lt;BR/&gt;"</span></span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Begrenzung transnationaler Institutionen&lt;/FONT&gt;&gt;"</span>,</span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>        fillcolor<span class="op">=</span><span class="st">"#F0FFF4"</span>,</span>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#2F855A"</span>,</span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a>    s.edge(</span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a>        <span class="st">"econ_defense"</span>,</span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a>        <span class="st">"diplomacy_burden"</span>,</span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="st">" Stärke &amp;amp; Lastenteilung "</span>,</span>
+<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a>        <span class="bu">dir</span><span class="op">=</span><span class="st">"both"</span>,</span>
+<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#2F855A"</span>,</span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"goals"</span>, <span class="st">"econ_defense"</span>, style<span class="op">=</span><span class="st">"dotted"</span>, color<span class="op">=</span><span class="st">"#2F855A"</span>)</span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"principles"</span>, <span class="st">"diplomacy_burden"</span>, style<span class="op">=</span><span class="st">"dotted"</span>, color<span class="op">=</span><span class="st">"#2F855A"</span>)</span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"regions"</span>, <span class="st">"diplomacy_burden"</span>, style<span class="op">=</span><span class="st">"dotted"</span>, color<span class="op">=</span><span class="st">"#2F855A"</span>)</span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a><span class="co"># --- 4. Gesamtergebnis ---</span></span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a>dot.node(</span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a>    <span class="st">"outcome"</span>,</span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a>    <span class="st">"&lt;&lt;B&gt;Gesamtbild der NSS 2025&lt;/B&gt;&lt;BR/&gt;"</span></span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a>    <span class="st">"&lt;FONT POINT-SIZE='10'&gt;Pragmatische Neuausrichtung amerikanischer Macht durch &lt;B&gt;wirtschaftliche Reindustrialisierung&lt;/B&gt;,&lt;BR/&gt;"</span></span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a>    <span class="st">"&lt;B&gt;militärische Stärke&lt;/B&gt; und &lt;B&gt;zielgerichtete Diplomatie&lt;/B&gt; zur Sicherung der weltweiten Führungsrolle der USA.&lt;/FONT&gt;&gt;"</span>,</span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a>    fillcolor<span class="op">=</span><span class="st">"#EDF2F7"</span>,</span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"#4A5568"</span>,</span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a>    penwidth<span class="op">=</span><span class="st">"1.5"</span>,</span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"econ_defense"</span>, <span class="st">"outcome"</span>, style<span class="op">=</span><span class="st">"dotted"</span>)</span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"diplomacy_burden"</span>, <span class="st">"outcome"</span>, style<span class="op">=</span><span class="st">"dotted"</span>)</span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a><span class="co"># Als SVG speichern und im Notebook anzeigen</span></span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> <span class="st">"us_nationale_sicherheitsstrategie_2025"</span></span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a>dot.render(output_path, cleanup<span class="op">=</span><span class="va">True</span>)  <span class="co"># erzeugt 'us_nationale_sicherheitsstrategie_2025.svg'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># display(dot)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="us_nationale_sicherheitsstrategie_2025.svg" class="img-fluid figure-img"></p>
+<figcaption>Die Nationale Sicherheitsstrategie der USA</figcaption>
+</figure>
+</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
@@ -541,7 +833,6 @@ Patrick, S. (2023). <em>Rules of Order: Assessing the State of Global Governance
 Tooze, A. (2025). <a href="https://doi.org/10.2478/ie-2025-0050">Towards the Next World Order – Lessons from History</a>. <em>Intereconomics</em>, 60. Jg., Heft 5, S. 257–260.
 </div>
 </div>
-</section>
 </section>
 
 </main> <!-- /main -->

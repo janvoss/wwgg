@@ -170,7 +170,174 @@ generate_svg(qr, filename = "tooze.svg")
 
 ![](tooze.svg){width="50%"}  
 
+## Typen der interantionalen Ordnung
 
+```{python}
+#| output: false
+
+from graphviz import Digraph
+# from IPython.display import display
+
+# Graph initialisieren (Top-to-Bottom für klare Hierarchie der Typologie)
+dot = Digraph(
+    name="Ikenberry_Ordnungen",
+    format="svg",
+    engine="dot",
+    graph_attr={
+        "rankdir": "TB",
+        "splines": "ortho",
+        "nodesep": "0.45",
+        "ranksep": "0.65",
+        "fontname": "Helvetica, Arial, sans-serif",
+        "pad": "0.3",
+    },
+    node_attr={
+        "shape": "box",
+        "style": "rounded,filled",
+        "fontname": "Helvetica, Arial, sans-serif",
+        "fontsize": "11",
+        "margin": "0.14,0.10",
+    },
+    edge_attr={
+        "fontname": "Helvetica, Arial, sans-serif",
+        "fontsize": "10",
+        "color": "#4A5568",
+    },
+)
+
+# --- 1. Wurzelknoten: Grundproblem & Typologie ---
+dot.node(
+    "root",
+    "<<B>Typologie politischer Ordnungen (nach G. John Ikenberry)</B><BR/>"
+    "<FONT POINT-SIZE='10'>Grundproblem: Stabilität &amp; gegenseitige Erwartungen souveräner Staaten</FONT>>",
+    fillcolor="#E2E8F0",
+    color="#2D3748",
+    penwidth="2",
+)
+
+# --- 2. Drei Haupttypen (Cluster) ---
+types_config = [
+    {
+        "id": "balance",
+        "cluster": "cluster_balance",
+        "title": "Mächtegleichgewichtsordnung",
+        "header_bg": "#EDF2F7",
+        "body_bg": "#F7FAFC",
+        "border": "#4A5568",
+        "prinzip": "Anarchie (keine übergeordnete Autorität;<BR/>gleichartige Einheiten, Existenzsicherung)",
+        "prinzip_align": "LEFT",
+        "begrenzung": "Gegenseitiges Ausbalancieren durch<BR/>wechselnde Allianzen &amp; interne Aufrüstung",
+        "stabilitaet": "Machtgleichgewicht durch kontinuierliche<BR/>Anpassung &amp; Gegenmacht-Koalitionen",
+    },
+    {
+        "id": "hegemony",
+        "cluster": "cluster_hegemony",
+        "title": "Hegemoniale Ordnung",
+        "header_bg": "#FEEBC8",
+        "body_bg": "#FFFAF0",
+        "border": "#C05621",
+        "prinzip": "Hierarchie (Über-/Unterordnung;<BR/>Führungsmacht mit materieller Überlegenheit)",
+        "prinzip_align": "LEFT",
+        "begrenzung": "Kaum vorhanden; unkontrollierte Durchsetzung<BR/>durch Anreize, Belohnung, Sanktion/Koerzion",
+        "stabilitaet": "Fortdauernde Machtüberlegenheit des Hegemons;<BR/>instabil bei Machtverfall oder Rivalität",
+    },
+    {
+        "id": "constitutional",
+        "cluster": "cluster_constitutional",
+        "title": "Konstitutionelle Ordnung",
+        "header_bg": "#C6F6D5",
+        "body_bg": "#F0FFF4",
+        "border": "#2F855A",
+        "prinzip": "Rechtsstaatlichkeit &amp; vereinbarte<BR/>rechtlich-politische Institutionen",
+        "prinzip_align": "CENTER",
+        "begrenzung": "Verbindliche institutionelle Grenzen;<BR/>Begrenzung der Gewinne aus Machtvorteilen",
+        "stabilitaet": "Dauerhaftigkeit &amp; Pfadabhängigkeit<BR/>(hohe Wechselkosten, auch bei Machtverschiebung)",
+    },
+]
+
+for t in types_config:
+    prinzip_align = t.get("prinzip_align", "LEFT")
+    with dot.subgraph(name=t["cluster"]) as c:
+        c.attr(
+            style="rounded,filled",
+            color=t["border"],
+            fillcolor=t["body_bg"],
+            penwidth="1.5",
+        )
+        c.node(
+            t["id"],
+            f"<<TABLE BORDER='0' CELLBORDER='1' CELLSPACING='0' CELLPADDING='6'>"
+            f"<TR><TD BGCOLOR='{t['header_bg']}'><B>{t['title']}</B></TD></TR>"
+            f"<TR><TD ALIGN='{prinzip_align}'><B>Organisationsprinzip:</B><BR/>{t['prinzip']}</TD></TR>"
+            f"<TR><TD ALIGN='LEFT'><B>Machtbegrenzung:</B><BR/>{t['begrenzung']}</TD></TR>"
+            f"<TR><TD ALIGN='LEFT'><B>Stabilitätsquelle:</B><BR/>{t['stabilitaet']}</TD></TR>"
+            f"</TABLE>>",
+            shape="none",
+            margin="0",
+        )
+    dot.edge("root", t["id"])
+
+# --- 3. Vertiefung: Institutioneller Handel (Konstitutionelle Ordnung) ---
+with dot.subgraph(name="cluster_bargain") as b:
+    b.attr(
+        label="Institutioneller Handel (insb. nach großen Kriegen)",
+        style="dashed,rounded",
+        color="#2F855A",
+        fontcolor="#22543D",
+        fontname="Helvetica, Arial, sans-serif",
+        fontsize="11",
+    )
+    b.node(
+        "leader_role",
+        "<<B>Führungsmacht</B><BR/>"
+        "<FONT POINT-SIZE='10'>Strategische Zurückhaltung &amp; Regelbindung;<BR/>"
+        "Absicherung von Vorteilen bei sinkender Macht;<BR/>"
+        "Glaubwürdigkeit durch Transparenz &amp; Hürden</FONT>>",
+        fillcolor="#E6FFFA",
+        color="#2C7A7B",
+    )
+    b.node(
+        "secondary_role",
+        "<<B>Sekundäre / kleinere Staaten</B><BR/>"
+        "<FONT POINT-SIZE='10'>Freiwillige Anerkennung &amp; Teilnahme;<BR/>"
+        "Begrenzte, vorübergehende Verluste;<BR/>"
+        "Mitsprache &amp; Schutz vor Dominanz</FONT>>",
+        fillcolor="#EBF8FF",
+        color="#2B6CB0",
+    )
+    b.edge(
+        "leader_role",
+        "secondary_role",
+        label=" Selbstbindung &amp; Mitsprache ",
+        dir="both",
+        color="#2F855A",
+    )
+
+dot.edge("constitutional", "leader_role", style="dotted", color="#2F855A")
+
+# --- 4. Historische Realität & Entwicklung ---
+dot.node(
+    "history",
+    "<<B>Historische Realität &amp; Entwicklung</B><BR/>"
+    "<FONT POINT-SIZE='10'>In der Praxis oft <B>Mischformen</B>  (selten absolute Reinform).<BR/>"
+    "Nachkriegsordnungen (Wien 1815, Versailles 1919, insb. 1945) zeigen<BR/>"
+    "zunehmende Verrechtlichung &amp; institutionelle Einbindung statt bloßer Machtkonfrontation.</FONT>>",
+    fillcolor="#EDF2F7",
+    color="#4A5568",
+    penwidth="1.5",
+)
+
+dot.edge("balance", "history", style="dotted")
+dot.edge("hegemony", "history", style="dotted")
+dot.edge("secondary_role", "history", style="dotted")
+
+# Als SVG speichern und im Notebook anzeigen
+output_path = "ikenberry_politische_ordnungen"
+dot.render(output_path, cleanup=True)  # erzeugt 'ikenberry_politische_ordnungen.svg'
+# display(dot)
+```
+
+![Typen der internationalen Ordnung](ikenberry_politische_ordnungen.svg)
 
 ## Tendenzen in der globalen Politik nach @patrick_rules_2023
 
@@ -186,79 +353,166 @@ generate_svg(qr, filename = "tooze.svg")
 
 [Die Nationale Sicherheitsstrategie der USA](https://www.whitehouse.gov/wp-content/uploads/2025/12/2025-National-Security-Strategy.pdf)
 
-### Ziele in den USA
+```{python}
+#| output: false
 
-- Souveränität
+from graphviz import Digraph
+# from IPython.display import display
 
-- Krisensichere Infrastruktur
+# Graph initialisieren (Top-to-Bottom für klare Hierarchie der Strategie)
+dot = Digraph(
+    name="US_NSS_2025",
+    format="svg",
+    engine="dot",
+    graph_attr={
+        "rankdir": "TB",
+        "splines": "ortho",
+        "nodesep": "0.45",
+        "ranksep": "0.65",
+        "fontname": "Helvetica, Arial, sans-serif",
+        "pad": "0.3",
+    },
+    node_attr={
+        "shape": "box",
+        "style": "rounded,filled",
+        "fontname": "Helvetica, Arial, sans-serif",
+        "fontsize": "11",
+        "margin": "0.14,0.10",
+    },
+    edge_attr={
+        "fontname": "Helvetica, Arial, sans-serif",
+        "fontsize": "10",
+        "color": "#4A5568",
+    },
+)
 
-- Sicherheit der Grenzen
+# --- 1. Wurzelknoten: Grundkurs & Abgrenzung ---
+dot.node(
+    "root",
+    "<<B>Nationale Sicherheitsstrategie der USA (November 2025)</B><BR/>"
+    "<FONT POINT-SIZE='10'>America-First-Kurswechsel: Abkehr von Überdehnung nach dem Kalten Krieg,<BR/>"
+    "Kritik an Freihandel/Globalisierung, Souveränitätsverlust &amp; Lastenabwälzung</FONT>>",
+    fillcolor="#E2E8F0",
+    color="#2D3748",
+    penwidth="2",
+)
 
-- Kontrolle der Migration
+# --- 2. Drei Kernsäulen (Cluster) ---
+pillars_config = [
+    {
+        "id": "goals",
+        "cluster": "cluster_goals",
+        "title": "Übergeordnete Ziele &amp; Sicherheit",
+        "header_bg": "#FED7D7",
+        "body_bg": "#FFF5F5",
+        "border": "#C53030",
+        "ziel": "Überleben, Sicherheit, Souveränität &amp; Wohlstand<BR/>der USA als unabhängige Republik",
+        "grenzen": "Grenzkontrolle, Ende unkontrollierter Massenmigration,<BR/>Schutz vor Kriminalität, Drogen, Menschenhandel &amp; Einfluss",
+        "macht": "Technologische &amp; militärische Überlegenheit<BR/>(nukleare Abschreckung, Raketenabwehr, Reindustrialisierung,<BR/>fossile/nukleare Energiedominanz statt Dekarbonisierung)",
+    },
+    {
+        "id": "principles",
+        "cluster": "cluster_principles",
+        "title": "Zentrale Handlungsprinzipien",
+        "header_bg": "#EBF8FF",
+        "body_bg": "#F7FAFC",
+        "border": "#2B6CB0",
+        "ziel": "Frieden durch Stärke: militärische &amp; ökonomische<BR/>Übermacht als Abschreckung &amp; Verhandlungsbasis",
+        "grenzen": "Nicht-Interventionismus &amp; flexibler Realismus:<BR/>kein ideologischer Demokratieexport; Nationalstaat zentral",
+        "macht": "Strenge Handelsfairness, Schutz US-Arbeitnehmer,<BR/>Abbau von Ungleichgewichten &amp; Ende von Trittbrettfahren",
+    },
+    {
+        "id": "regions",
+        "cluster": "cluster_regions",
+        "title": "Regionale Schwerpunkte",
+        "header_bg": "#FEFCBF",
+        "body_bg": "#FFFFF0",
+        "border": "#B7791F",
+        "ziel": "Westliche Hemisphäre: Monroe-Doktrin &amp; Trump-Korollar<BR/>(strategische Güter, Migration, Militär gegen Kartelle)<BR/>Indo-Pazifik: Wettbewerb mit China, Lieferketten, Taiwan/Südchin. Meer",
+        "grenzen": "Europa: rasches Ende des Ukraine-Kriegs,<BR/>strategische Stabilität mit Russland, 5-%-BIP-Verteidigungsziel NATO",
+        "macht": "Naher Osten: weniger Interventionen, Wirtschaft, Tech,<BR/>Abraham-Abkommen, Sicherheit Israels &amp; Seewege<BR/>Afrika: Investitionen &amp; kritische Mineralien statt Hilfs-/Ideologiefokus",
+    },
+]
 
-- Militärische Stärke
+for p in pillars_config:
+    with dot.subgraph(name=p["cluster"]) as c:
+        c.attr(
+            style="rounded,filled",
+            color=p["border"],
+            fillcolor=p["body_bg"],
+            penwidth="1.5",
+        )
+        c.node(
+            p["id"],
+            f"<<TABLE BORDER='0' CELLBORDER='1' CELLSPACING='0' CELLPADDING='6'>"
+            f"<TR><TD BGCOLOR='{p['header_bg']}'><B>{p['title']}</B></TD></TR>"
+            f"<TR><TD ALIGN='LEFT'><B>Kernausrichtung:</B><BR/>{p['ziel']}</TD></TR>"
+            f"<TR><TD ALIGN='LEFT'><B>Sicherheit / Rahmen:</B><BR/>{p['grenzen']}</TD></TR>"
+            f"<TR><TD ALIGN='LEFT'><B>Ressourcen / Umsetzung:</B><BR/>{p['macht']}</TD></TR>"
+            f"</TABLE>>",
+            shape="none",
+            margin="0",
+        )
+    dot.edge("root", p["id"])
 
-- Ökonomische/industrielle Stärke
+# --- 3. Vertiefung: Zusammenspiel von Wirtschaft, Abschreckung &amp; Diplomatie ---
+with dot.subgraph(name="cluster_synthesis") as s:
+    s.attr(
+        label="Strategische Synthese: Pragmatische Machtprojektion",
+        style="dashed,rounded",
+        color="#2F855A",
+        fontcolor="#22543D",
+        fontname="Helvetica, Arial, sans-serif",
+        fontsize="11",
+    )
+    s.node(
+        "econ_defense",
+        "<<B>Wirtschaftliche &amp; militärische Basis</B><BR/>"
+        "<FONT POINT-SIZE='10'>Verteidigungs- &amp; Zivilindustrie als Machtfundament;<BR/>"
+        "Energiedominanz &amp; kritische Rohstoffe sichern<BR/>"
+        "Abschreckung und Verhandlungsmacht</FONT>>",
+        fillcolor="#E6FFFA",
+        color="#2C7A7B",
+    )
+    s.node(
+        "diplomacy_burden",
+        "<<B>Diplomatie &amp; Lastenteilung</B><BR/>"
+        "<FONT POINT-SIZE='10'>Zielgerichtete Diplomatie &amp; Interessenkooperation;<BR/>"
+        "höhere Eigenverantwortung von Verbündeten;<BR/>"
+        "Begrenzung transnationaler Institutionen</FONT>>",
+        fillcolor="#F0FFF4",
+        color="#2F855A",
+    )
+    s.edge(
+        "econ_defense",
+        "diplomacy_burden",
+        label=" Stärke &amp; Lastenteilung ",
+        dir="both",
+        color="#2F855A",
+    )
 
-- Innovationsstärke
+dot.edge("goals", "econ_defense", style="dotted", color="#2F855A")
+dot.edge("principles", "diplomacy_burden", style="dotted", color="#2F855A")
+dot.edge("regions", "diplomacy_burden", style="dotted", color="#2F855A")
 
-- Energieunabhängigkeit
+# --- 4. Gesamtergebnis ---
+dot.node(
+    "outcome",
+    "<<B>Gesamtbild der NSS 2025</B><BR/>"
+    "<FONT POINT-SIZE='10'>Pragmatische Neuausrichtung amerikanischer Macht durch <B>wirtschaftliche Reindustrialisierung</B>,<BR/>"
+    "<B>militärische Stärke</B> und <B>zielgerichtete Diplomatie</B> zur Sicherung der weltweiten Führungsrolle der USA.</FONT>>",
+    fillcolor="#EDF2F7",
+    color="#4A5568",
+    penwidth="1.5",
+)
 
-- Soft-Power
+dot.edge("econ_defense", "outcome", style="dotted")
+dot.edge("diplomacy_burden", "outcome", style="dotted")
 
-- "Kulutrelle Gesundheit"
+# Als SVG speichern und im Notebook anzeigen
+output_path = "us_nationale_sicherheitsstrategie_2025"
+dot.render(output_path, cleanup=True)  # erzeugt 'us_nationale_sicherheitsstrategie_2025.svg'
+# display(dot)
+```
 
-### Ziele in der Welt
-
-- Stabilität in der westlichen Hemissphäre ("Trump Corollary to
-the Monroe Doctrine")
-
-- Freier Zugang  zum Indo-Pazifik
-
-- Europa bei der Sicherung Europas helfen
-
-- Einflusssicherung im Nahen Osten (ohne "ewige Kriege")
-
-- US-Technoligie und US-Standards sollen weltweit Bedeutung haben
-
-
-### Kernpunkte der Stratiegie
-
-- Enge Definition des nationalen Interesses
-
-- Frieden durch Stärke
-
-- Bevorzugung der Nichteinmischung
-
-- Flexibler Realismus  
-  "We seek good relations
-and peaceful commercial relations with the nations of the world without
-imposing on them democratic or other social change that differs widely from
-their traditions and histories."
-
-- Primat der Nationen
-
-- Souveränität und Respekt
-
-- Gleichgewicht der Kräfte
-
-  "The United States cannot allow any nation to become
-so dominant that it could threaten our interests."
-
-- Pro Worker statt pro Growth
-
-- Faire Behandlung der USA
-
-- Kompetenz und Leistungsprinzip
-
-### Prioritäten 
-
-- Ende der Massenmigration
-
-- Schutz der Kernfreiheiten
-
-- Latenteilung und Lastenumverteilung
-
-- Neuausrichtung durch Frieden
-
-- Ökonomische Sicherheit
+![Die Nationale Sicherheitsstrategie der USA](us_nationale_sicherheitsstrategie_2025.svg)
